@@ -1,0 +1,1613 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>QuoteSpace — A little inspiration for every day</title>
+  <style>
+    :root {
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --font-serif: 'Georgia', 'Times New Roman', serif;
+      --radius-sm: 10px;
+      --radius-md: 16px;
+      --radius-lg: 22px;
+      --radius-full: 9999px;
+      --accent-purple: #8b5cf6;
+      --accent-blue: #3b82f6;
+      --accent-cyan: #06b6d4;
+      --accent-gradient: linear-gradient(135deg, #8b5cf6 0%, #3b82f6 100%);
+      --accent-gradient-hover: linear-gradient(135deg, #7c3aed 0%, #2563eb 100%);
+      --success: #10b981;
+      --warning: #f59e0b;
+      --danger: #ef4444;
+      --sidebar-width: 264px;
+      --transition: 0.22s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    [data-theme='dark'] {
+      --bg-primary: #0b0f19;
+      --bg-secondary: #111827;
+      --bg-glass: rgba(17, 24, 39, 0.76);
+      --bg-glass-strong: rgba(23, 31, 49, 0.94);
+      --bg-hover: rgba(139, 92, 246, 0.14);
+      --bg-input: rgba(15, 23, 42, 0.85);
+      --border-color: rgba(148, 163, 184, 0.18);
+      --border-highlight: rgba(139, 92, 246, 0.45);
+      --text-primary: #f8fafc;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+      --shadow-card: 0 12px 32px -8px rgba(0, 0, 0, 0.45);
+      --shadow-glow: 0 10px 35px -5px rgba(139, 92, 246, 0.3);
+      --skeleton-base: rgba(148, 163, 184, 0.12);
+      --skeleton-shine: rgba(148, 163, 184, 0.24);
+    }
+
+    [data-theme='light'] {
+      --bg-primary: #f3f5fc;
+      --bg-secondary: #ffffff;
+      --bg-glass: rgba(255, 255, 255, 0.82);
+      --bg-glass-strong: rgba(255, 255, 255, 0.96);
+      --bg-hover: rgba(139, 92, 246, 0.08);
+      --bg-input: rgba(248, 250, 252, 0.95);
+      --border-color: rgba(148, 163, 184, 0.28);
+      --border-highlight: rgba(139, 92, 246, 0.45);
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+      --shadow-card: 0 12px 32px -12px rgba(15, 23, 42, 0.12);
+      --shadow-glow: 0 10px 28px -8px rgba(99, 102, 241, 0.25);
+      --skeleton-base: rgba(148, 163, 184, 0.18);
+      --skeleton-shine: rgba(255, 255, 255, 0.75);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      font-family: var(--font-sans);
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color var(--transition), color var(--transition);
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 12% 15%, rgba(139, 92, 246, 0.16), transparent 38%),
+        radial-gradient(circle at 88% 20%, rgba(59, 130, 246, 0.14), transparent 36%),
+        radial-gradient(circle at 50% 90%, rgba(6, 182, 212, 0.08), transparent 42%);
+    }
+
+    button, input, select { font-family: inherit; }
+
+    .app-shell { display: flex; min-height: 100vh; }
+
+    .sidebar {
+      width: var(--sidebar-width);
+      flex-shrink: 0;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      padding: 24px 18px;
+      background: var(--bg-glass);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-right: 1px solid var(--border-color);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      z-index: 30;
+      transition: transform var(--transition);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 6px 8px 22px;
+    }
+
+    .brand-left { display: flex; align-items: center; gap: 12px; }
+
+    .brand-logo {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      box-shadow: var(--shadow-glow);
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-size: 1.25rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      background: var(--accent-gradient);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .brand-subtitle { font-size: 0.72rem; color: var(--text-muted); margin-top: 2px; }
+
+    .nav-list { display: flex; flex-direction: column; gap: 6px; }
+
+    .nav-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      width: 100%;
+      padding: 12px 14px;
+      border: 1px solid transparent;
+      border-radius: var(--radius-sm);
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 0.94rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all var(--transition);
+      text-align: left;
+    }
+
+    .nav-item-left { display: flex; align-items: center; gap: 12px; }
+    .nav-item:hover { background: var(--bg-hover); color: var(--text-primary); }
+
+    .nav-item.active {
+      background: var(--accent-gradient);
+      color: #ffffff;
+      box-shadow: var(--shadow-glow);
+    }
+
+    .nav-badge {
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: var(--radius-full);
+      background: rgba(148, 163, 184, 0.18);
+      color: inherit;
+    }
+    .nav-item.active .nav-badge { background: rgba(255, 255, 255, 0.22); }
+
+    .sidebar-footer {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border-color);
+    }
+
+    .mode-pill {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+      font-size: 0.76rem;
+      font-weight: 600;
+      background: var(--bg-input);
+      border: 1px solid var(--border-color);
+      color: var(--text-secondary);
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+    .dot.ok { background: var(--success); box-shadow: 0 0 8px var(--success); }
+    .dot.warn { background: var(--warning); box-shadow: 0 0 8px var(--warning); }
+
+    .theme-switch-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-color);
+      background: var(--bg-input);
+      color: var(--text-primary);
+      font-size: 0.88rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all var(--transition);
+    }
+    .theme-switch-btn:hover { border-color: var(--border-highlight); }
+
+    .main-area { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+
+    .mobile-topbar {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 18px;
+      background: var(--bg-glass-strong);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border-color);
+      position: sticky;
+      top: 0;
+      z-index: 25;
+    }
+
+    .page-content {
+      width: 100%;
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 32px 28px 48px;
+    }
+
+    .page-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 26px;
+    }
+
+    .page-title {
+      margin: 0;
+      font-size: clamp(1.5rem, 2.5vw, 2rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+    }
+
+    .page-subtitle { margin: 6px 0 0; color: var(--text-secondary); font-size: 0.96rem; }
+
+    .glass-card {
+      background: var(--bg-glass);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-card);
+      transition: transform var(--transition), border-color var(--transition);
+    }
+    .glass-card.interactive:hover {
+      transform: translateY(-2px);
+      border-color: var(--border-highlight);
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .stat-card {
+      padding: 20px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .stat-label { font-size: 0.84rem; font-weight: 500; color: var(--text-secondary); }
+    .stat-value { font-size: 1.9rem; font-weight: 800; letter-spacing: -0.03em; margin-top: 6px; line-height: 1.1; }
+    .stat-sub { font-size: 0.76rem; color: var(--text-muted); margin-top: 6px; }
+
+    .stat-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 13px;
+      display: grid;
+      place-items: center;
+      color: #ffffff;
+      flex-shrink: 0;
+    }
+    .stat-icon.purple { background: linear-gradient(135deg, #8b5cf6, #6366f1); }
+    .stat-icon.blue { background: linear-gradient(135deg, #3b82f6, #06b6d4); }
+    .stat-icon.pink { background: linear-gradient(135deg, #ec4899, #8b5cf6); }
+    .stat-icon.emerald { background: linear-gradient(135deg, #10b981, #3b82f6); }
+
+    .hero-quote-card {
+      position: relative;
+      overflow: hidden;
+      padding: 34px 36px;
+      margin-bottom: 24px;
+      border: 1px solid var(--border-highlight);
+    }
+    .hero-quote-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: var(--accent-gradient);
+    }
+
+    .quote-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: var(--radius-full);
+      font-size: 0.78rem;
+      font-weight: 600;
+      background: rgba(139, 92, 246, 0.14);
+      color: #a78bfa;
+      border: 1px solid rgba(139, 92, 246, 0.25);
+    }
+    [data-theme='light'] .badge { color: #6d28d9; background: rgba(139, 92, 246, 0.1); }
+
+    .badge.blue {
+      background: rgba(59, 130, 246, 0.14);
+      color: #60a5fa;
+      border-color: rgba(59, 130, 246, 0.25);
+    }
+    [data-theme='light'] .badge.blue { color: #1d4ed8; }
+
+    .badge.warning {
+      background: rgba(245, 158, 11, 0.14);
+      color: #fbbf24;
+      border-color: rgba(245, 158, 11, 0.3);
+    }
+    [data-theme='light'] .badge.warning { color: #b45309; }
+
+    .hero-quote-text {
+      font-family: var(--font-serif);
+      font-size: clamp(1.35rem, 2.5vw, 1.95rem);
+      line-height: 1.48;
+      font-weight: 600;
+      margin: 0 0 18px;
+      color: var(--text-primary);
+    }
+    .hero-quote-author { font-size: 1.05rem; font-weight: 600; color: var(--text-secondary); margin: 0 0 24px; }
+    .quote-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all var(--transition);
+    }
+    .btn:disabled { opacity: 0.58; cursor: not-allowed; }
+    .btn-primary { background: var(--accent-gradient); color: #ffffff; box-shadow: var(--shadow-glow); }
+    .btn-primary:hover:not(:disabled) { background: var(--accent-gradient-hover); transform: translateY(-1px); }
+    .btn-secondary { background: var(--bg-input); color: var(--text-primary); border-color: var(--border-color); }
+    .btn-secondary:hover:not(:disabled) { border-color: var(--border-highlight); background: var(--bg-hover); }
+    .btn-favorite.active { background: rgba(236, 72, 153, 0.16); color: #f472b6; border-color: rgba(236, 72, 153, 0.4); }
+    [data-theme='light'] .btn-favorite.active { color: #db2777; }
+    .btn-danger { background: rgba(239, 68, 68, 0.14); color: #f87171; border-color: rgba(239, 68, 68, 0.35); }
+    .btn-danger:hover:not(:disabled) { background: #ef4444; color: #ffffff; }
+    .btn-icon { width: 38px; height: 38px; padding: 0; border-radius: 10px; }
+
+    .dashboard-grid { display: grid; grid-template-columns: 1.3fr 1fr; gap: 20px; }
+    .charts-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+    .settings-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+
+    .panel-card { padding: 22px 24px; }
+    .panel-header { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 18px; }
+    .panel-title { margin: 0; font-size: 1.08rem; font-weight: 700; }
+    .link-btn { display: inline-flex; align-items: center; gap: 6px; background: transparent; border: none; color: var(--accent-purple); font-size: 0.86rem; font-weight: 600; cursor: pointer; }
+    .link-btn:hover { text-decoration: underline; }
+
+    .quotes-stack { display: flex; flex-direction: column; gap: 14px; }
+    .quote-item-card { padding: 20px 22px; display: flex; flex-direction: column; gap: 12px; }
+    .quote-item-text { font-family: var(--font-serif); font-size: 1.1rem; line-height: 1.55; margin: 0; }
+    .quote-item-footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+    .quote-item-author { font-weight: 600; font-size: 0.92rem; color: var(--text-secondary); }
+    .quote-item-time { font-size: 0.78rem; color: var(--text-muted); }
+    .icon-actions { display: flex; align-items: center; gap: 8px; }
+
+    .filter-bar { padding: 16px 18px; margin-bottom: 20px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+    .search-input-wrap { position: relative; flex: 1 1 240px; }
+    .search-icon { position: absolute; left: 13px; top: 50%; transform: translateY(-50%); color: var(--text-muted); pointer-events: none; }
+
+    .input-control, .select-control {
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-color);
+      background: var(--bg-input);
+      color: var(--text-primary);
+      font-size: 0.9rem;
+      outline: none;
+    }
+    .input-control { width: 100%; }
+    .input-control.with-icon { padding-left: 38px; }
+    .input-control:focus, .select-control:focus { border-color: var(--accent-purple); }
+
+    .pagination-bar { margin-top: 22px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+
+    .error-banner {
+      padding: 16px 20px;
+      margin-bottom: 20px;
+      border-radius: var(--radius-md);
+      background: rgba(239, 68, 68, 0.12);
+      border: 1px solid rgba(239, 68, 68, 0.35);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .skeleton {
+      background: linear-gradient(90deg, var(--skeleton-base) 25%, var(--skeleton-shine) 50%, var(--skeleton-base) 75%);
+      background-size: 200% 100%;
+      animation: shimmer 1.4s infinite;
+      border-radius: 8px;
+    }
+    @keyframes shimmer { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
+
+    .spin { animation: spin 1s linear infinite; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .empty-state { padding: 48px 24px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 12px; }
+    .empty-icon-wrap { width: 64px; height: 64px; border-radius: 18px; background: rgba(139, 92, 246, 0.14); color: var(--accent-purple); display: grid; place-items: center; }
+
+    .toast-container { position: fixed; right: 22px; bottom: 22px; z-index: 60; display: flex; flex-direction: column; gap: 10px; max-width: 360px; }
+    .toast {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 13px 16px; border-radius: var(--radius-sm);
+      background: var(--bg-glass-strong); backdrop-filter: blur(16px);
+      border: 1px solid var(--border-color); box-shadow: var(--shadow-card);
+      font-size: 0.88rem; font-weight: 500; animation: slideUp 0.2s ease-out;
+    }
+    .toast.success { border-left: 4px solid var(--success); }
+    .toast.error { border-left: 4px solid var(--danger); }
+    .toast.info { border-left: 4px solid var(--accent-blue); }
+    @keyframes slideUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+    .modal-backdrop {
+      position: fixed; inset: 0; z-index: 50;
+      background: rgba(2, 6, 23, 0.65); backdrop-filter: blur(4px);
+      display: none; place-items: center; padding: 18px;
+    }
+    .modal-backdrop.open { display: grid; }
+    .modal-card { width: 100%; max-width: 440px; padding: 26px; background: var(--bg-glass-strong); }
+    .modal-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 22px; }
+
+    .status-row { display: flex; align-items: center; justify-content: space-between; padding: 12px 0; border-bottom: 1px solid var(--border-color); gap: 12px; }
+    .status-row:last-child { border-bottom: none; }
+    .status-pill { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: var(--radius-full); font-size: 0.78rem; font-weight: 600; }
+    .status-pill.ok { background: rgba(16, 185, 129, 0.15); color: #34d399; }
+    .status-pill.warn { background: rgba(245, 158, 11, 0.15); color: #fbbf24; }
+    .status-pill.err { background: rgba(239, 68, 68, 0.15); color: #f87171; }
+
+    /* Clean SVG Chart styling */
+    .chart-box { width: 100%; min-height: 250px; }
+    .author-bar-row { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+    .author-bar-name { width: 130px; font-size: 0.84rem; color: var(--text-secondary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .author-bar-track { flex: 1; height: 12px; border-radius: 999px; background: rgba(148, 163, 184, 0.15); overflow: hidden; }
+    .author-bar-fill { height: 100%; border-radius: 999px; background: var(--accent-gradient); }
+    .author-bar-count { width: 32px; text-align: right; font-size: 0.84rem; font-weight: 700; }
+
+    .sidebar-overlay { display: none; position: fixed; inset: 0; background: rgba(2, 6, 23, 0.55); z-index: 28; }
+    .sidebar-overlay.open { display: block; }
+
+    @media (max-width: 1080px) {
+      .stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .dashboard-grid, .charts-grid, .settings-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 820px) {
+      .mobile-topbar { display: flex; }
+      .sidebar { position: fixed; left: 0; top: 0; transform: translateX(-100%); width: 260px; background: var(--bg-secondary); }
+      .sidebar.open { transform: translateX(0); }
+      .page-content { padding: 20px 16px 38px; }
+      .hero-quote-card { padding: 24px 20px; }
+    }
+
+    @media (max-width: 520px) {
+      .stats-grid { grid-template-columns: 1fr; }
+      .quote-actions .btn { flex: 1 1 auto; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <div id="sidebarOverlay" class="sidebar-overlay"></div>
+
+    <aside id="sidebar" class="sidebar">
+      <div>
+        <div class="brand">
+          <div class="brand-left">
+            <svg class="brand-logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+              <defs>
+                <linearGradient id="qsGrad" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#8B5CF6" />
+                  <stop offset="100%" stop-color="#3B82F6" />
+                </linearGradient>
+              </defs>
+              <rect width="64" height="64" rx="16" fill="url(#qsGrad)" />
+              <path d="M21 25c-3.866 0-7 3.134-7 7 0 3.383 2.4 6.205 5.595 6.858-.482 2.948-2.012 5.453-4.595 7.142l2.8 3.2c4.96-2.98 7.7-7.73 7.7-13.2V25H21zm22 0c-3.866 0-7 3.134-7 7 0 3.383 2.4 6.205 5.595 6.858-.482 2.948-2.012 5.453-4.595 7.142l2.8 3.2c4.96-2.98 7.7-7.73 7.7-13.2V25H43z" fill="#ffffff" />
+            </svg>
+            <div>
+              <div class="brand-title">QuoteSpace</div>
+              <div class="brand-subtitle">Daily Inspiration</div>
+            </div>
+          </div>
+          <button id="closeMobileBtn" type="button" class="btn btn-secondary btn-icon" style="display:none" aria-label="Close menu">&times;</button>
+        </div>
+
+        <nav class="nav-list" id="navList" aria-label="Primary Navigation">
+          <button type="button" class="nav-item active" data-tab="dashboard">
+            <span class="nav-item-left">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>
+              <span>Dashboard</span>
+            </span>
+          </button>
+          <button type="button" class="nav-item" data-tab="history">
+            <span class="nav-item-left">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/></svg>
+              <span>Quote History</span>
+            </span>
+            <span id="navHistoryCount" class="nav-badge" style="display:none">0</span>
+          </button>
+          <button type="button" class="nav-item" data-tab="favorites">
+            <span class="nav-item-left">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+              <span>Favorites</span>
+            </span>
+            <span id="navFavCount" class="nav-badge" style="display:none">0</span>
+          </button>
+          <button type="button" class="nav-item" data-tab="analytics">
+            <span class="nav-item-left">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg>
+              <span>Analytics</span>
+            </span>
+          </button>
+          <button type="button" class="nav-item" data-tab="settings">
+            <span class="nav-item-left">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/></svg>
+              <span>Settings</span>
+            </span>
+          </button>
+        </nav>
+      </div>
+
+      <div class="sidebar-footer">
+        <div id="storageModePill" class="mode-pill" title="Shows whether Flask SQLite backend is connected or running standalone">
+          <span id="storageModeDot" class="dot warn"></span>
+          <span id="storageModeText">Checking backend...</span>
+        </div>
+        <button id="themeToggleBtn" type="button" class="theme-switch-btn">
+          <span id="themeToggleLabel">Light Mode</span>
+          <span id="themeToggleBadge" style="font-size:0.75rem;color:var(--text-muted);text-transform:capitalize">dark</span>
+        </button>
+      </div>
+    </aside>
+
+    <div class="main-area">
+      <header class="mobile-topbar">
+        <div style="display:flex;align-items:center;gap:10px">
+          <button id="openMobileBtn" type="button" class="btn btn-secondary btn-icon" aria-label="Open menu">&#9776;</button>
+          <span class="brand-title" style="font-size:1.1rem">QuoteSpace</span>
+        </div>
+        <button id="mobileThemeBtn" type="button" class="btn btn-secondary btn-icon" aria-label="Toggle theme">&#9728;</button>
+      </header>
+
+      <main id="pageContent" class="page-content"></main>
+    </div>
+  </div>
+
+  <!-- Confirmation Dialog -->
+  <div id="confirmModal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="glass-card modal-card">
+      <h3 id="confirmTitle" style="margin:0 0 10px;font-size:1.12rem">Confirm Action</h3>
+      <p id="confirmMessage" style="margin:0;color:var(--text-secondary);line-height:1.55"></p>
+      <div class="modal-actions">
+        <button id="confirmCancelBtn" type="button" class="btn btn-secondary">Cancel</button>
+        <button id="confirmOkBtn" type="button" class="btn btn-danger">Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toastContainer" class="toast-container" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      const BACKEND_API = 'http://127.0.0.1:5000/api';
+      const LOCAL_STORAGE_KEY = 'quotespace_standalone_quotes_v1';
+      const THEME_KEY = 'quotespace-theme';
+
+      const CATEGORY_KEYWORDS = {
+        Success: ['success', 'achieve', 'goal', 'win', 'victory', 'work', 'effort', 'greatness'],
+        Wisdom: ['wisdom', 'wise', 'mind', 'knowledge', 'learn', 'truth', 'understand', 'think'],
+        Motivation: ['courage', 'strength', 'believe', 'dream', 'action', 'start', 'try', 'never give up'],
+        Happiness: ['happy', 'happiness', 'joy', 'smile', 'peace', 'grateful', 'love'],
+        Life: ['life', 'live', 'time', 'journey', 'day', 'change', 'future', 'world'],
+      };
+
+      const OFFLINE_FALLBACKS = [
+        { quote_text: 'The only way to do great work is to love what you do.', author: 'Steve Jobs', category: 'Success', source: 'Offline Fallback' },
+        { quote_text: 'In the middle of every difficulty lies opportunity.', author: 'Albert Einstein', category: 'Wisdom', source: 'Offline Fallback' },
+        { quote_text: 'It always seems impossible until it is done.', author: 'Nelson Mandela', category: 'Motivation', source: 'Offline Fallback' },
+        { quote_text: 'Happiness is not something ready made. It comes from your own actions.', author: 'Dalai Lama', category: 'Happiness', source: 'Offline Fallback' },
+      ];
+
+      const state = {
+        theme: localStorage.getItem(THEME_KEY) === 'light' ? 'light' : 'dark',
+        activeTab: 'dashboard',
+        backendConnected: false,
+        currentQuote: null,
+        quoteLoading: false,
+        quoteError: '',
+        savedIndicator: false,
+        analytics: null,
+        recentQuotes: [],
+        historyState: { search: '', date: '', sort: 'newest', page: 1, limit: 8 },
+        favoritesState: { search: '', sort: 'newest' },
+        health: null,
+        confirmCallback: null,
+      };
+
+      function esc(str) {
+        return String(str ?? '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function inferCategory(text) {
+        const lower = (text || '').toLowerCase();
+        for (const [cat, words] of Object.entries(CATEGORY_KEYWORDS)) {
+          if (words.some((w) => lower.includes(w))) return cat;
+        }
+        return 'Inspiration';
+      }
+
+      function localDateStr(dateObj = new Date()) {
+        const y = dateObj.getFullYear();
+        const m = String(dateObj.getMonth() + 1).padStart(2, '0');
+        const d = String(dateObj.getDate()).padStart(2, '0');
+        return `${y}-${m}-${d}`;
+      }
+
+      function formatTimestamp(iso) {
+        if (!iso) return '';
+        const dt = new Date(iso);
+        if (Number.isNaN(dt.getTime())) return iso;
+        return dt.toLocaleString(undefined, {
+          month: 'short', day: 'numeric', year: 'numeric', hour: '2-digit', minute: '2-digit'
+        });
+      }
+
+      function showToast(message, type = 'info') {
+        const container = document.getElementById('toastContainer');
+        const el = document.createElement('div');
+        el.className = `toast ${type}`;
+        el.innerHTML = `<span>${esc(message)}</span><button type="button" style="background:none;border:none;color:var(--text-muted);cursor:pointer;font-size:16px">&times;</button>`;
+        el.querySelector('button').onclick = () => el.remove();
+        container.appendChild(el);
+        setTimeout(() => { if (el.parentNode) el.remove(); }, 3600);
+      }
+
+      function applyTheme() {
+        document.documentElement.setAttribute('data-theme', state.theme);
+        localStorage.setItem(THEME_KEY, state.theme);
+        document.getElementById('themeToggleLabel').textContent = state.theme === 'dark' ? 'Light Mode' : 'Dark Mode';
+        document.getElementById('themeToggleBadge').textContent = state.theme;
+      }
+
+      // Standalone localStorage store (used automatically if Flask backend isn't running)
+      function loadLocalQuotes() {
+        try {
+          const raw = localStorage.getItem(LOCAL_STORAGE_KEY);
+          const parsed = raw ? JSON.parse(raw) : [];
+          return Array.isArray(parsed) ? parsed : [];
+        } catch {
+          return [];
+        }
+      }
+
+      function saveLocalQuotes(items) {
+        localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(items));
+      }
+
+      function computeLocalAnalytics() {
+        const quotes = loadLocalQuotes();
+        const today = localDateStr();
+        const total = quotes.length;
+        const favs = quotes.filter((q) => q.is_favorite).length;
+        const todayCount = quotes.filter((q) => (q.created_at || '').slice(0, 10) === today).length;
+        const authors = new Set(quotes.map((q) => q.author));
+        const days = new Set(quotes.map((q) => (q.created_at || '').slice(0, 10)));
+        const sorted = [...quotes].sort((a, b) => (b.id || 0) - (a.id || 0));
+
+        const weekly_activity = [];
+        for (let offset = 6; offset >= 0; offset--) {
+          const d = new Date();
+          d.setDate(d.getDate() - offset);
+          const key = localDateStr(d);
+          const dayQuotes = quotes.filter((q) => (q.created_at || '').slice(0, 10) === key);
+          weekly_activity.push({
+            date: key,
+            label: d.toLocaleDateString(undefined, { weekday: 'short' }),
+            quotes: dayQuotes.length,
+            favorites: dayQuotes.filter((q) => q.is_favorite).length,
+          });
+        }
+
+        const daily_trend = [];
+        for (let offset = 13; offset >= 0; offset--) {
+          const d = new Date();
+          d.setDate(d.getDate() - offset);
+          const key = localDateStr(d);
+          daily_trend.push({
+            date: key,
+            label: d.toLocaleDateString(undefined, { month: 'short', day: 'numeric' }),
+            quotes: quotes.filter((q) => (q.created_at || '').slice(0, 10) === key).length,
+          });
+        }
+
+        const monthly_stats = [];
+        const now = new Date();
+        for (let delta = -5; delta <= 0; delta++) {
+          const d = new Date(now.getFullYear(), now.getMonth() + delta, 1);
+          const mKey = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
+          monthly_stats.push({
+            month: mKey,
+            label: d.toLocaleDateString(undefined, { month: 'short' }),
+            quotes: quotes.filter((q) => (q.created_at || '').slice(0, 7) === mKey).length,
+          });
+        }
+
+        const authorCounts = {};
+        quotes.forEach((q) => {
+          authorCounts[q.author] = (authorCounts[q.author] || 0) + 1;
+        });
+        const top_authors = Object.entries(authorCounts)
+          .map(([author, count]) => ({ author, count }))
+          .sort((a, b) => b.count - a.count)
+          .slice(0, 6);
+
+        return {
+          summary: {
+            total_quotes: total,
+            total_saved_quotes: total,
+            quotes_today: todayCount,
+            favorite_quotes: favs,
+            unique_authors: authors.size,
+            avg_quotes_per_day: days.size ? Number((total / days.size).toFixed(1)) : 0,
+          },
+          latest_quote: sorted[0] || null,
+          weekly_activity,
+          daily_trend,
+          monthly_stats,
+          top_authors,
+        };
+      }
+
+      async function apiFetch(path, options = {}) {
+        const res = await fetch(`${BACKEND_API}${path}`, {
+          headers: { 'Content-Type': 'application/json', ...(options.headers || {}) },
+          ...options,
+        });
+        const data = await res.json().catch(() => null);
+        if (!res.ok) {
+          throw new Error(data?.error || `HTTP ${res.status}`);
+        }
+        return data;
+      }
+
+      async function detectBackend(checkApi = false) {
+        try {
+          const health = await apiFetch(`/health?check_api=${checkApi ? 'true' : 'false'}`);
+          state.backendConnected = true;
+          state.health = health;
+        } catch {
+          state.backendConnected = false;
+          state.health = {
+            status: 'standalone',
+            backend: 'offline',
+            database: { status: 'localStorage', engine: 'Browser LocalStorage', total_records: loadLocalQuotes().length },
+            external_api: { status: 'direct', provider: 'DummyJSON Direct' },
+          };
+        }
+        const dot = document.getElementById('storageModeDot');
+        const txt = document.getElementById('storageModeText');
+        if (state.backendConnected) {
+          dot.className = 'dot ok';
+          txt.textContent = 'Flask + SQLite Connected';
+        } else {
+          dot.className = 'dot warn';
+          txt.textContent = 'Standalone Browser Mode';
+        }
+      }
+
+      async function fetchLiveExternalDirect(allowFallback = false) {
+        try {
+          const r = await fetch('https://dummyjson.com/quotes/random');
+          if (!r.ok) throw new Error('DummyJSON error');
+          const d = await r.json();
+          return {
+            quote_text: d.quote,
+            author: d.author || 'Unknown',
+            category: inferCategory(d.quote),
+            source: 'DummyJSON API',
+            is_fallback: false,
+          };
+        } catch (err) {
+          if (allowFallback) {
+            const pick = OFFLINE_FALLBACKS[Math.floor(Math.random() * OFFLINE_FALLBACKS.length)];
+            return { ...pick, is_fallback: true };
+          }
+          throw new Error('Could not reach DummyJSON API. Check your internet connection or use Offline Fallback.');
+        }
+      }
+
+      const dataService = {
+        async generateRandom(allowFallback = false) {
+          if (state.backendConnected) {
+            return apiFetch(`/quotes/random${allowFallback ? '?fallback=true' : ''}`);
+          }
+          const fetched = await fetchLiveExternalDirect(allowFallback);
+          const list = loadLocalQuotes();
+          const nextId = list.reduce((m, q) => Math.max(m, q.id || 0), 0) + 1;
+          const record = {
+            id: nextId,
+            quote_text: fetched.quote_text,
+            author: fetched.author,
+            category: fetched.category,
+            source: fetched.source,
+            is_favorite: false,
+            created_at: new Date().toISOString(),
+          };
+          list.unshift(record);
+          saveLocalQuotes(list);
+          return { quote: record, is_fallback: fetched.is_fallback };
+        },
+
+        async saveQuote(quote) {
+          if (state.backendConnected) {
+            return apiFetch('/quotes/save', { method: 'POST', body: JSON.stringify(quote) });
+          }
+          const list = loadLocalQuotes();
+          const existing = list.find(
+            (q) =>
+              q.id === quote.id ||
+              (q.quote_text.trim().toLowerCase() === quote.quote_text.trim().toLowerCase() &&
+                q.author.trim().toLowerCase() === quote.author.trim().toLowerCase())
+          );
+          if (existing) {
+            return { already_exists: true, quote: existing };
+          }
+          const nextId = list.reduce((m, q) => Math.max(m, q.id || 0), 0) + 1;
+          const inserted = { ...quote, id: nextId, created_at: new Date().toISOString() };
+          list.unshift(inserted);
+          saveLocalQuotes(list);
+          return { already_exists: false, quote: inserted };
+        },
+
+        async getHistory({ search = '', date = '', sort = 'newest', page = 1, limit = 8 } = {}) {
+          if (state.backendConnected) {
+            const p = new URLSearchParams({ sort, page: String(page), limit: String(limit) });
+            if (search.trim()) p.set('search', search.trim());
+            if (date) p.set('date', date);
+            return apiFetch(`/quotes/history?${p.toString()}`);
+          }
+          let items = loadLocalQuotes();
+          const q = search.trim().toLowerCase();
+          if (q) {
+            items = items.filter((item) =>
+              item.quote_text.toLowerCase().includes(q) ||
+              item.author.toLowerCase().includes(q) ||
+              (item.category || '').toLowerCase().includes(q)
+            );
+          }
+          if (date) {
+            items = items.filter((item) => localDateStr(new Date(item.created_at)) === date);
+          }
+          items.sort((a, b) => sort === 'oldest' ? a.id - b.id : b.id - a.id);
+          const total = items.length;
+          const total_pages = Math.max(1, Math.ceil(total / limit));
+          const safePage = Math.min(page, total_pages);
+          const slice = items.slice((safePage - 1) * limit, safePage * limit);
+          return { quotes: slice, total, page: safePage, limit, total_pages };
+        },
+
+        async getFavorites({ search = '', sort = 'newest' } = {}) {
+          if (state.backendConnected) {
+            const p = new URLSearchParams({ sort });
+            if (search.trim()) p.set('search', search.trim());
+            return apiFetch(`/quotes/favorites?${p.toString()}`);
+          }
+          let items = loadLocalQuotes().filter((i) => i.is_favorite);
+          const q = search.trim().toLowerCase();
+          if (q) {
+            items = items.filter((item) =>
+              item.quote_text.toLowerCase().includes(q) || item.author.toLowerCase().includes(q)
+            );
+          }
+          items.sort((a, b) => sort === 'oldest' ? a.id - b.id : b.id - a.id);
+          return { quotes: items, total: items.length };
+        },
+
+        async toggleFavorite(id) {
+          if (state.backendConnected) {
+            return apiFetch(`/quotes/favorite/${id}`, { method: 'POST' });
+          }
+          const list = loadLocalQuotes();
+          const target = list.find((q) => q.id === id);
+          if (!target) throw new Error('Quote not found.');
+          target.is_favorite = !target.is_favorite;
+          saveLocalQuotes(list);
+          return { quote: target, is_favorite: target.is_favorite };
+        },
+
+        async deleteQuote(id) {
+          if (state.backendConnected) {
+            return apiFetch(`/quotes/${id}`, { method: 'DELETE' });
+          }
+          const list = loadLocalQuotes().filter((q) => q.id !== id);
+          saveLocalQuotes(list);
+          return { deleted_id: id };
+        },
+
+        async clearHistory() {
+          if (state.backendConnected) {
+            return apiFetch('/quotes/history', { method: 'DELETE' });
+          }
+          saveLocalQuotes([]);
+          return { message: 'All quote history cleared.' };
+        },
+
+        async getAnalytics() {
+          if (state.backendConnected) {
+            return apiFetch('/analytics');
+          }
+          return computeLocalAnalytics();
+        },
+      };
+
+      function renderBarChartSvg(items, valueKey = 'quotes', color = '#8b5cf6', secondKey = null) {
+        if (!items || !items.length) {
+          return '<p style="color:var(--text-muted)">No chart data available yet.</p>';
+        }
+        const width = 480;
+        const height = 220;
+        const padL = 32;
+        const padR = 12;
+        const padT = 16;
+        const padB = 34;
+        const plotW = width - padL - padR;
+        const plotH = height - padT - padB;
+        const maxVal = Math.max(1, ...items.map((d) => Math.max(d[valueKey] || 0, secondKey ? (d[secondKey] || 0) : 0)));
+        const step = plotW / items.length;
+        const barW = secondKey ? Math.min(18, step * 0.34) : Math.min(30, step * 0.56);
+
+        let svg = `<svg viewBox="0 0 ${width} ${height}" width="100%" height="230" style="overflow:visible">`;
+        svg += `<defs><linearGradient id="svgGrad-${valueKey}" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#8b5cf6"/><stop offset="100%" stop-color="#3b82f6"/></linearGradient></defs>`;
+
+        for (let g = 0; g <= 4; g++) {
+          const y = padT + (plotH * g) / 4;
+          const labelVal = Math.round(maxVal * (1 - g / 4));
+          svg += `<line x1="${padL}" y1="${y}" x2="${width - padR}" y2="${y}" stroke="rgba(148,163,184,0.16)" stroke-dasharray="3 3" />`;
+          svg += `<text x="${padL - 8}" y="${y + 4}" text-anchor="end" fill="var(--text-muted)" font-size="11">${labelVal}</text>`;
+        }
+
+        items.forEach((item, idx) => {
+          const cx = padL + step * idx + step / 2;
+          const v1 = item[valueKey] || 0;
+          const h1 = (v1 / maxVal) * plotH;
+          const y1 = padT + plotH - h1;
+          const x1 = secondKey ? cx - barW - 2 : cx - barW / 2;
+          const fill1 = color === 'gradient' ? `url(#svgGrad-${valueKey})` : color;
+          svg += `<rect x="${x1}" y="${y1}" width="${barW}" height="${Math.max(h1, 2)}" rx="5" fill="${fill1}"><title>${esc(item.label)}: ${v1}</title></rect>`;
+
+          if (secondKey) {
+            const v2 = item[secondKey] || 0;
+            const h2 = (v2 / maxVal) * plotH;
+            const y2 = padT + plotH - h2;
+            svg += `<rect x="${cx + 2}" y="${y2}" width="${barW}" height="${Math.max(h2, 2)}" rx="5" fill="#ec4899"><title>${esc(item.label)} Favorites: ${v2}</title></rect>`;
+          }
+
+          if (items.length <= 8 || idx % 2 === 0) {
+            svg += `<text x="${cx}" y="${height - 10}" text-anchor="middle" fill="var(--text-muted)" font-size="11">${esc(item.label)}</text>`;
+          }
+        });
+
+        svg += '</svg>';
+        return svg;
+      }
+
+      function renderQuoteItemCard(q, showDelete = true) {
+        return `
+          <article class="glass-card interactive quote-item-card" data-quote-id="${q.id}">
+            <div class="quote-meta-row" style="margin-bottom:4px">
+              <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+                <span class="badge">${esc(q.category || 'Inspiration')}</span>
+                <span class="badge blue">${esc(q.source)}</span>
+              </div>
+              <span class="quote-item-time">${esc(formatTimestamp(q.created_at))}</span>
+            </div>
+            <p class="quote-item-text">&ldquo;${esc(q.quote_text)}&rdquo;</p>
+            <div class="quote-item-footer">
+              <span class="quote-item-author">&mdash; ${esc(q.author)}</span>
+              <div class="icon-actions">
+                <button type="button" class="btn btn-secondary btn-icon" data-action="copy" data-id="${q.id}" title="Copy quote and author">&#128203;</button>
+                <button type="button" class="btn btn-secondary btn-icon" data-action="share" data-id="${q.id}" title="Share quote">&#8599;</button>
+                <button type="button" class="btn btn-secondary btn-icon btn-favorite ${q.is_favorite ? 'active' : ''}" data-action="favorite" data-id="${q.id}" title="${q.is_favorite ? 'Remove from favorites' : 'Add to favorites'}">${q.is_favorite ? '&#9829;' : '&#9825;'}</button>
+                ${showDelete ? `<button type="button" class="btn btn-danger btn-icon" data-action="delete" data-id="${q.id}" title="Delete quote">&#128465;</button>` : ''}
+              </div>
+            </div>
+          </article>
+        `;
+      }
+
+      function updateNavBadges() {
+        const s = state.analytics?.summary || { total_quotes: 0, favorite_quotes: 0 };
+        const hBadge = document.getElementById('navHistoryCount');
+        const fBadge = document.getElementById('navFavCount');
+        if (s.total_quotes > 0) {
+          hBadge.style.display = 'inline-block';
+          hBadge.textContent = s.total_quotes;
+        } else {
+          hBadge.style.display = 'none';
+        }
+        if (s.favorite_quotes > 0) {
+          fBadge.style.display = 'inline-block';
+          fBadge.textContent = s.favorite_quotes;
+        } else {
+          fBadge.style.display = 'none';
+        }
+        document.querySelectorAll('.nav-item').forEach((btn) => {
+          btn.classList.toggle('active', btn.dataset.tab === state.activeTab);
+        });
+      }
+
+      function openConfirm(title, message, okLabel, cb) {
+        document.getElementById('confirmTitle').textContent = title;
+        document.getElementById('confirmMessage').textContent = message;
+        document.getElementById('confirmOkBtn').textContent = okLabel;
+        state.confirmCallback = cb;
+        document.getElementById('confirmModal').classList.add('open');
+      }
+
+      function closeConfirm() {
+        document.getElementById('confirmModal').classList.remove('open');
+        state.confirmCallback = null;
+      }
+
+      async function refreshOverview() {
+        const [analytics, hist] = await Promise.all([
+          dataService.getAnalytics(),
+          dataService.getHistory({ page: 1, limit: 5, sort: 'newest' }),
+        ]);
+        state.analytics = analytics;
+        state.recentQuotes = hist.quotes;
+        updateNavBadges();
+      }
+
+      async function handleGenerate(useFallback = false) {
+        state.quoteLoading = true;
+        state.quoteError = '';
+        render();
+        try {
+          const res = await dataService.generateRandom(useFallback);
+          state.currentQuote = res.quote;
+          state.savedIndicator = true;
+          showToast(
+            res.is_fallback
+              ? 'Loaded offline fallback quote and saved to history.'
+              : 'Fresh quote fetched and saved to history!',
+            'success'
+          );
+          await refreshOverview();
+        } catch (err) {
+          state.quoteError = err.message;
+          showToast('Failed to fetch quote from external API.', 'error');
+        } finally {
+          state.quoteLoading = false;
+          render();
+        }
+      }
+
+      async function findQuoteById(id) {
+        if (state.currentQuote && state.currentQuote.id === id) return state.currentQuote;
+        const foundRecent = state.recentQuotes.find((q) => q.id === id);
+        if (foundRecent) return foundRecent;
+        const all = await dataService.getHistory({ page: 1, limit: 100 });
+        return all.quotes.find((q) => q.id === id);
+      }
+
+      async function handleCopy(quote) {
+        if (!quote) return;
+        const text = `"${quote.quote_text}" — ${quote.author}`;
+        try {
+          await navigator.clipboard.writeText(text);
+          showToast('Quote and author copied to clipboard!', 'success');
+        } catch {
+          showToast('Clipboard permission denied.', 'error');
+        }
+      }
+
+      async function handleShare(quote) {
+        if (!quote) return;
+        const text = `"${quote.quote_text}" — ${quote.author}`;
+        if (navigator.share) {
+          try {
+            await navigator.share({ title: 'QuoteSpace Inspiration', text });
+            showToast('Quote shared!', 'success');
+            return;
+          } catch (e) {
+            if (e.name === 'AbortError') return;
+          }
+        }
+        await handleCopy(quote);
+      }
+
+      async function handleToggleFavorite(id) {
+        try {
+          const res = await dataService.toggleFavorite(id);
+          if (state.currentQuote && state.currentQuote.id === id) {
+            state.currentQuote = res.quote;
+          }
+          showToast(res.is_favorite ? 'Added to Favorites!' : 'Removed from Favorites (kept in history).', res.is_favorite ? 'success' : 'info');
+          await refreshOverview();
+          render();
+        } catch (err) {
+          showToast(err.message, 'error');
+        }
+      }
+
+      async function handleDeleteQuote(id) {
+        const q = await findQuoteById(id);
+        openConfirm(
+          'Delete Quote?',
+          `Remove "${(q?.quote_text || '').slice(0, 70)}..." from history?`,
+          'Delete Quote',
+          async () => {
+            await dataService.deleteQuote(id);
+            if (state.currentQuote && state.currentQuote.id === id) {
+              state.savedIndicator = false;
+            }
+            closeConfirm();
+            showToast('Quote deleted from history.', 'success');
+            await refreshOverview();
+            render();
+          }
+        );
+      }
+
+      async function handleClearAll() {
+        openConfirm(
+          'Clear All Quote History?',
+          'This will permanently remove all saved quotes and favorites.',
+          'Clear History',
+          async () => {
+            await dataService.clearHistory();
+            state.currentQuote = null;
+            state.savedIndicator = false;
+            closeConfirm();
+            showToast('All quote history cleared.', 'success');
+            await refreshOverview();
+            render();
+          }
+        );
+      }
+
+      async function render() {
+        const container = document.getElementById('pageContent');
+        updateNavBadges();
+
+        if (state.activeTab === 'dashboard') {
+          const s = state.analytics?.summary || { total_quotes: 0, total_saved_quotes: 0, quotes_today: 0, favorite_quotes: 0, unique_authors: 0 };
+          const q = state.currentQuote;
+
+          container.innerHTML = `
+            <div class="page-header">
+              <div>
+                <h1 class="page-title">Find your daily inspiration.</h1>
+                <p class="page-subtitle">A little inspiration for every day.</p>
+              </div>
+              <button id="topGenBtn" type="button" class="btn btn-primary" ${state.quoteLoading ? 'disabled' : ''}>
+                ${state.quoteLoading ? 'Generating...' : '&#10227; Generate New Quote'}
+              </button>
+            </div>
+
+            <section class="stats-grid">
+              <div class="glass-card interactive stat-card">
+                <div><div class="stat-label">Total Quotes Generated</div><div class="stat-value">${s.total_quotes}</div><div class="stat-sub">${s.unique_authors} unique authors</div></div>
+                <div class="stat-icon purple">&#10024;</div>
+              </div>
+              <div class="glass-card interactive stat-card">
+                <div><div class="stat-label">Total Saved Quotes</div><div class="stat-value">${s.total_saved_quotes}</div><div class="stat-sub">${state.backendConnected ? 'Persisted in SQLite' : 'Saved in Browser'}</div></div>
+                <div class="stat-icon blue">&#128190;</div>
+              </div>
+              <div class="glass-card interactive stat-card">
+                <div><div class="stat-label">Quotes Generated Today</div><div class="stat-value">${s.quotes_today}</div><div class="stat-sub">Updated live</div></div>
+                <div class="stat-icon emerald">&#128197;</div>
+              </div>
+              <div class="glass-card interactive stat-card">
+                <div><div class="stat-label">Favorite Quotes</div><div class="stat-value">${s.favorite_quotes}</div><div class="stat-sub">Curated collection</div></div>
+                <div class="stat-icon pink">&#9829;</div>
+              </div>
+            </section>
+
+            ${state.quoteError ? `
+              <div class="error-banner">
+                <div><strong>External API Error:</strong> <span style="color:var(--text-secondary)">${esc(state.quoteError)}</span></div>
+                <div style="display:flex;gap:8px;flex-wrap:wrap">
+                  <button id="retryApiBtn" type="button" class="btn btn-primary">Retry API</button>
+                  <button id="fallbackApiBtn" type="button" class="btn btn-secondary">Use Offline Fallback</button>
+                </div>
+              </div>
+            ` : ''}
+
+            <section class="glass-card hero-quote-card">
+              ${state.quoteLoading ? `
+                <div class="skeleton" style="width:140px;height:24px;margin-bottom:18px"></div>
+                <div class="skeleton" style="width:90%;height:30px;margin-bottom:10px"></div>
+                <div class="skeleton" style="width:65%;height:30px;margin-bottom:22px"></div>
+                <div class="skeleton" style="width:160px;height:20px"></div>
+              ` : q ? `
+                <div class="quote-meta-row">
+                  <div style="display:flex;gap:8px;flex-wrap:wrap">
+                    <span class="badge">${esc(q.category || 'Inspiration')}</span>
+                    <span class="badge blue">${esc(q.source)}</span>
+                    ${q.source === 'Offline Fallback' ? '<span class="badge warning">Offline Mode</span>' : ''}
+                  </div>
+                  <span class="quote-item-time">Generated ${esc(formatTimestamp(q.created_at))}</span>
+                </div>
+                <blockquote class="hero-quote-text">&ldquo;${esc(q.quote_text)}&rdquo;</blockquote>
+                <p class="hero-quote-author">&mdash; ${esc(q.author)}</p>
+                <div class="quote-actions">
+                  <button id="heroGenBtn" type="button" class="btn btn-primary">Generate New Quote</button>
+                  <button id="heroCopyBtn" type="button" class="btn btn-secondary">Copy Quote</button>
+                  <button id="heroFavBtn" type="button" class="btn btn-secondary btn-favorite ${q.is_favorite ? 'active' : ''}">${q.is_favorite ? '&#9829; Favorited' : '&#9825; Add to Favorites'}</button>
+                  <button id="heroShareBtn" type="button" class="btn btn-secondary">Share Quote</button>
+                  <button id="heroSaveBtn" type="button" class="btn btn-secondary">${state.savedIndicator ? '&#10003; Saved in History' : 'Save Quote'}</button>
+                </div>
+              ` : `
+                <div style="text-align:center;padding:16px 0">
+                  <p style="color:var(--text-secondary)">Click below to generate your first quote.</p>
+                  <button id="heroGenBtn" type="button" class="btn btn-primary">Generate First Quote</button>
+                </div>
+              `}
+            </section>
+
+            <div class="dashboard-grid">
+              <section class="glass-card panel-card">
+                <div class="panel-header">
+                  <div><h2 class="panel-title">Recent History</h2><span style="font-size:0.8rem;color:var(--text-muted)">Latest generated quotes</span></div>
+                  <button id="viewAllHistBtn" type="button" class="link-btn">View all &rarr;</button>
+                </div>
+                ${state.recentQuotes.length === 0
+                  ? '<p style="color:var(--text-secondary)">No quotes saved yet.</p>'
+                  : `<div class="quotes-stack">${state.recentQuotes.slice(0, 3).map((item) => renderQuoteItemCard(item, true)).join('')}</div>`}
+              </section>
+
+              <section class="glass-card panel-card">
+                <div class="panel-header">
+                  <div><h2 class="panel-title">Weekly Quote Activity</h2><span style="font-size:0.8rem;color:var(--text-muted)">Last 7 days</span></div>
+                  <button id="viewFullAnalyticsBtn" type="button" class="link-btn">Full analytics &rarr;</button>
+                </div>
+                <div class="chart-box">${renderBarChartSvg(state.analytics?.weekly_activity || [], 'quotes', 'gradient')}</div>
+              </section>
+            </div>
+          `;
+
+          const topBtn = document.getElementById('topGenBtn');
+          if (topBtn) topBtn.onclick = () => handleGenerate(false);
+          const heroGen = document.getElementById('heroGenBtn');
+          if (heroGen) heroGen.onclick = () => handleGenerate(false);
+          const retryBtn = document.getElementById('retryApiBtn');
+          if (retryBtn) retryBtn.onclick = () => handleGenerate(false);
+          const fbBtn = document.getElementById('fallbackApiBtn');
+          if (fbBtn) fbBtn.onclick = () => handleGenerate(true);
+          const copyBtn = document.getElementById('heroCopyBtn');
+          if (copyBtn) copyBtn.onclick = () => handleCopy(state.currentQuote);
+          const shareBtn = document.getElementById('heroShareBtn');
+          if (shareBtn) shareBtn.onclick = () => handleShare(state.currentQuote);
+          const favBtn = document.getElementById('heroFavBtn');
+          if (favBtn) favBtn.onclick = () => handleToggleFavorite(state.currentQuote.id);
+          const saveBtn = document.getElementById('heroSaveBtn');
+          if (saveBtn) {
+            saveBtn.onclick = async () => {
+              const res = await dataService.saveQuote(state.currentQuote);
+              state.currentQuote = res.quote;
+              state.savedIndicator = true;
+              showToast(res.already_exists ? 'Already saved in history — duplicate prevented.' : 'Quote saved to history!', res.already_exists ? 'info' : 'success');
+              await refreshOverview();
+              render();
+            };
+          }
+          document.getElementById('viewAllHistBtn').onclick = () => { state.activeTab = 'history'; render(); };
+          document.getElementById('viewFullAnalyticsBtn').onclick = () => { state.activeTab = 'analytics'; render(); };
+        }
+
+        else if (state.activeTab === 'history') {
+          const hist = await dataService.getHistory(state.historyState);
+          const hasFilters = Boolean(state.historyState.search.trim() || state.historyState.date || state.historyState.sort !== 'newest');
+
+          container.innerHTML = `
+            <div class="page-header">
+              <div>
+                <h1 class="page-title">Quote History</h1>
+                <p class="page-subtitle">Search, filter, and manage all saved quotes (${hist.total} total).</p>
+              </div>
+              ${hist.total > 0 ? '<button id="clearAllHistBtn" type="button" class="btn btn-danger">Clear All History</button>' : ''}
+            </div>
+
+            <div class="glass-card filter-bar">
+              <div class="search-input-wrap">
+                <span class="search-icon">&#128269;</span>
+                <input id="histSearchInput" type="text" class="input-control with-icon" placeholder="Search by keyword, author, or category..." value="${esc(state.historyState.search)}" />
+              </div>
+              <input id="histDateInput" type="date" class="input-control" style="width:auto;min-width:160px" value="${esc(state.historyState.date)}" />
+              <select id="histSortSelect" class="select-control">
+                <option value="newest" ${state.historyState.sort === 'newest' ? 'selected' : ''}>Newest First</option>
+                <option value="oldest" ${state.historyState.sort === 'oldest' ? 'selected' : ''}>Oldest First</option>
+              </select>
+              ${hasFilters ? '<button id="histResetBtn" type="button" class="btn btn-secondary">Reset</button>' : ''}
+            </div>
+
+            <div id="histResultsContainer">
+              ${hist.quotes.length === 0 ? `
+                <div class="glass-card empty-state">
+                  <div class="empty-icon-wrap">&#128336;</div>
+                  <h3 style="margin:0">${hasFilters ? 'No matching quotes found' : 'Your quote history is empty'}</h3>
+                  <p style="margin:0;color:var(--text-secondary)">${hasFilters ? 'Try clearing your search or date filter.' : 'Generate a quote from the Dashboard to start building your history.'}</p>
+                </div>
+              ` : `
+                <div class="quotes-stack">${hist.quotes.map((q) => renderQuoteItemCard(q, true)).join('')}</div>
+                ${hist.total_pages > 1 ? `
+                  <div class="pagination-bar">
+                    <span style="font-size:0.88rem;color:var(--text-secondary)">Page <strong>${hist.page}</strong> of <strong>${hist.total_pages}</strong></span>
+                    <div style="display:flex;gap:8px">
+                      <button id="prevPageBtn" type="button" class="btn btn-secondary" ${hist.page <= 1 ? 'disabled' : ''}>Previous</button>
+                      <button id="nextPageBtn" type="button" class="btn btn-secondary" ${hist.page >= hist.total_pages ? 'disabled' : ''}>Next</button>
+                    </div>
+                  </div>
+                ` : ''}
+              `}
+            </div>
+          `;
+
+          const clearBtn = document.getElementById('clearAllHistBtn');
+          if (clearBtn) clearBtn.onclick = handleClearAll;
+          const searchEl = document.getElementById('histSearchInput');
+          searchEl.oninput = (e) => {
+            const pos = e.target.selectionStart;
+            state.historyState.search = e.target.value;
+            state.historyState.page = 1;
+            render().then(() => {
+              const nextEl = document.getElementById('histSearchInput');
+              if (nextEl) {
+                nextEl.focus();
+                nextEl.setSelectionRange(pos, pos);
+              }
+            });
+          };
+          document.getElementById('histDateInput').onchange = (e) => { state.historyState.date = e.target.value; state.historyState.page = 1; render(); };
+          document.getElementById('histSortSelect').onchange = (e) => { state.historyState.sort = e.target.value; state.historyState.page = 1; render(); };
+          const resetBtn = document.getElementById('histResetBtn');
+          if (resetBtn) resetBtn.onclick = () => { state.historyState = { search: '', date: '', sort: 'newest', page: 1, limit: 8 }; render(); };
+          const prevBtn = document.getElementById('prevPageBtn');
+          if (prevBtn) prevBtn.onclick = () => { state.historyState.page = Math.max(1, state.historyState.page - 1); render(); };
+          const nextBtn = document.getElementById('nextPageBtn');
+          if (nextBtn) nextBtn.onclick = () => { state.historyState.page += 1; render(); };
+        }
+
+        else if (state.activeTab === 'favorites') {
+          const favs = await dataService.getFavorites(state.favoritesState);
+          container.innerHTML = `
+            <div class="page-header">
+              <div>
+                <h1 class="page-title">Favorite Quotes</h1>
+                <p class="page-subtitle">Your saved favorites (${favs.total}). Removing a favorite keeps it in quote history.</p>
+              </div>
+            </div>
+            <div class="glass-card filter-bar">
+              <div class="search-input-wrap">
+                <span class="search-icon">&#128269;</span>
+                <input id="favSearchInput" type="text" class="input-control with-icon" placeholder="Search favorites..." value="${esc(state.favoritesState.search)}" />
+              </div>
+              <select id="favSortSelect" class="select-control">
+                <option value="newest" ${state.favoritesState.sort === 'newest' ? 'selected' : ''}>Newest First</option>
+                <option value="oldest" ${state.favoritesState.sort === 'oldest' ? 'selected' : ''}>Oldest First</option>
+              </select>
+            </div>
+            ${favs.quotes.length === 0 ? `
+              <div class="glass-card empty-state">
+                <div class="empty-icon-wrap">&#9829;</div>
+                <h3 style="margin:0">No favorite quotes yet</h3>
+                <p style="margin:0;color:var(--text-secondary)">Click the heart button on any quote to add it to Favorites.</p>
+              </div>
+            ` : `<div class="quotes-stack">${favs.quotes.map((q) => renderQuoteItemCard(q, false)).join('')}</div>`}
+          `;
+          document.getElementById('favSearchInput').oninput = (e) => {
+            const pos = e.target.selectionStart;
+            state.favoritesState.search = e.target.value;
+            render().then(() => {
+              const nextEl = document.getElementById('favSearchInput');
+              if (nextEl) {
+                nextEl.focus();
+                nextEl.setSelectionRange(pos, pos);
+              }
+            });
+          };
+          document.getElementById('favSortSelect').onchange = (e) => { state.favoritesState.sort = e.target.value; render(); };
+        }
+
+        else if (state.activeTab === 'analytics') {
+          const a = state.analytics || await dataService.getAnalytics();
+          const s = a.summary;
+          const maxAuthor = Math.max(1, ...(a.top_authors || []).map((x) => x.count));
+
+          container.innerHTML = `
+            <div class="page-header">
+              <div>
+                <h1 class="page-title">Analytics</h1>
+                <p class="page-subtitle">Live statistics computed from ${state.backendConnected ? 'SQLite records' : 'stored browser history'}.</p>
+              </div>
+            </div>
+
+            <section class="stats-grid">
+              <div class="glass-card stat-card"><div><div class="stat-label">Total Generated</div><div class="stat-value">${s.total_quotes}</div></div><div class="stat-icon purple">&#10024;</div></div>
+              <div class="glass-card stat-card"><div><div class="stat-label">Favorite Quotes</div><div class="stat-value">${s.favorite_quotes}</div></div><div class="stat-icon pink">&#9829;</div></div>
+              <div class="glass-card stat-card"><div><div class="stat-label">Avg / Active Day</div><div class="stat-value">${s.avg_quotes_per_day}</div></div><div class="stat-icon blue">&#128200;</div></div>
+              <div class="glass-card stat-card"><div><div class="stat-label">Unique Authors</div><div class="stat-value">${s.unique_authors}</div></div><div class="stat-icon emerald">&#128101;</div></div>
+            </section>
+
+            <div class="charts-grid">
+              <section class="glass-card panel-card">
+                <div class="panel-header"><h2 class="panel-title">Weekly Activity (Generated vs Favorites)</h2></div>
+                <div class="chart-box">${renderBarChartSvg(a.weekly_activity, 'quotes', '#8b5cf6', 'favorites')}</div>
+              </section>
+              <section class="glass-card panel-card">
+                <div class="panel-header"><h2 class="panel-title">Quotes Per Day (14 Days)</h2></div>
+                <div class="chart-box">${renderBarChartSvg(a.daily_trend, 'quotes', '#3b82f6')}</div>
+              </section>
+              <section class="glass-card panel-card">
+                <div class="panel-header"><h2 class="panel-title">Monthly Quote Statistics</h2></div>
+                <div class="chart-box">${renderBarChartSvg(a.monthly_stats, 'quotes', '#06b6d4')}</div>
+              </section>
+              <section class="glass-card panel-card">
+                <div class="panel-header"><h2 class="panel-title">Most Displayed Authors</h2></div>
+                ${a.top_authors.length === 0 ? '<p style="color:var(--text-secondary)">Generate quotes to see top authors.</p>' : a.top_authors.map((au) => `
+                  <div class="author-bar-row">
+                    <span class="author-bar-name" title="${esc(au.author)}">${esc(au.author)}</span>
+                    <div class="author-bar-track"><div class="author-bar-fill" style="width:${Math.round((au.count / maxAuthor) * 100)}%"></div></div>
+                    <span class="author-bar-count">${au.count}</span>
+                  </div>
+                `).join('')}
+              </section>
+            </div>
+          `;
+        }
+
+        else if (state.activeTab === 'settings') {
+          const dbOk = state.backendConnected && state.health?.database?.status === 'connected';
+          container.innerHTML = `
+            <div class="page-header">
+              <div>
+                <h1 class="page-title">Settings</h1>
+                <p class="page-subtitle">Manage theme, stored data, and API/database connectivity.</p>
+              </div>
+            </div>
+
+            <div class="settings-grid">
+              <section class="glass-card panel-card">
+                <div class="panel-header"><h2 class="panel-title">Appearance</h2></div>
+                <div class="status-row">
+                  <div><strong>Active Theme</strong><div style="font-size:0.82rem;color:var(--text-muted);text-transform:capitalize">${state.theme} mode</div></div>
+                  <button id="settingsThemeBtn" type="button" class="btn btn-primary">Switch to ${state.theme === 'dark' ? 'Light' : 'Dark'}</button>
+                </div>
+              </section>
+
+              <section class="glass-card panel-card">
+                <div class="panel-header"><h2 class="panel-title">History &amp; Data</h2></div>
+                <div class="status-row">
+                  <div><strong>Stored Quotes</strong><div style="font-size:0.82rem;color:var(--text-muted)">${state.analytics?.summary?.total_quotes || 0} saved quotes</div></div>
+                  <button id="settingsClearBtn" type="button" class="btn btn-danger">Clear History</button>
+                </div>
+              </section>
+
+              <section class="glass-card panel-card">
+                <div class="panel-header">
+                  <h2 class="panel-title">Connection Status</h2>
+                  <button id="refreshHealthBtn" type="button" class="btn btn-secondary">Refresh</button>
+                </div>
+                <div class="status-row">
+                  <span>Flask Backend API (port 5000)</span>
+                  <span class="status-pill ${state.backendConnected ? 'ok' : 'warn'}">${state.backendConnected ? 'Connected' : 'Not Running (Standalone)'}</span>
+                </div>
+                <div class="status-row">
+                  <span>Database Storage</span>
+                  <span class="status-pill ${dbOk ? 'ok' : 'warn'}">${dbOk ? 'SQLite Connected' : 'Browser LocalStorage'}</span>
+                </div>
+                <div class="status-row">
+                  <span>External Quote API</span>
+                  <span class="status-pill ok">DummyJSON API</span>
+                </div>
+              </section>
+
+              <section class="glass-card panel-card">
+                <div class="panel-header"><h2 class="panel-title">Application Information</h2></div>
+                <div class="status-row"><span>Application</span><strong>QuoteSpace</strong></div>
+                <div class="status-row"><span>Version</span><strong>1.0.0</strong></div>
+                <div class="status-row"><span>Mode</span><span>Clickable Standalone HTML + Flask Auto-Detect</span></div>
+              </section>
+            </div>
+          `;
+          document.getElementById('settingsThemeBtn').onclick = () => { state.theme = state.theme === 'dark' ? 'light' : 'dark'; applyTheme(); render(); };
+          document.getElementById('settingsClearBtn').onclick = handleClearAll;
+          document.getElementById('refreshHealthBtn').onclick = async () => { await detectBackend(true); await refreshOverview(); render(); showToast('Connection status refreshed.', 'info'); };
+        }
+
+        // Delegate card action buttons
+        container.querySelectorAll('[data-action]').forEach((btn) => {
+          btn.onclick = async () => {
+            const id = Number(btn.dataset.id);
+            const action = btn.dataset.action;
+            const quote = await findQuoteById(id);
+            if (action === 'copy') handleCopy(quote);
+            else if (action === 'share') handleShare(quote);
+            else if (action === 'favorite') handleToggleFavorite(id);
+            else if (action === 'delete') handleDeleteQuote(id);
+          };
+        });
+      }
+
+      // Wire shell controls
+      document.querySelectorAll('.nav-item').forEach((btn) => {
+        btn.onclick = () => {
+          state.activeTab = btn.dataset.tab;
+          document.getElementById('sidebar').classList.remove('open');
+          document.getElementById('sidebarOverlay').classList.remove('open');
+          render();
+        };
+      });
+
+      document.getElementById('themeToggleBtn').onclick = () => { state.theme = state.theme === 'dark' ? 'light' : 'dark'; applyTheme(); };
+      document.getElementById('mobileThemeBtn').onclick = () => { state.theme = state.theme === 'dark' ? 'light' : 'dark'; applyTheme(); };
+      document.getElementById('openMobileBtn').onclick = () => {
+        document.getElementById('sidebar').classList.add('open');
+        document.getElementById('sidebarOverlay').classList.add('open');
+      };
+      document.getElementById('sidebarOverlay').onclick = () => {
+        document.getElementById('sidebar').classList.remove('open');
+        document.getElementById('sidebarOverlay').classList.remove('open');
+      };
+      document.getElementById('confirmCancelBtn').onclick = closeConfirm;
+      document.getElementById('confirmOkBtn').onclick = () => { if (state.confirmCallback) state.confirmCallback(); };
+
+      // Boot application
+      (async function init() {
+        applyTheme();
+        await detectBackend(false);
+        await refreshOverview();
+        if (state.analytics?.latest_quote) {
+          state.currentQuote = state.analytics.latest_quote;
+          state.savedIndicator = true;
+          render();
+        } else {
+          await handleGenerate(false);
+        }
+      })();
+    })();
+  </script>
+</body>
+</html>
